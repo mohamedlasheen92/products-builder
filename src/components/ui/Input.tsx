@@ -1,6 +1,6 @@
-import { InputHTMLAttributes } from "react";
+import { InputHTMLAttributes, memo } from "react";
 
-interface IProps extends InputHTMLAttributes<HTMLInputElement> {}
+interface IProps extends InputHTMLAttributes<HTMLInputElement> { }
 
 const Input = ({ ...rest }: IProps) => {
   return (
@@ -13,4 +13,4 @@ const Input = ({ ...rest }: IProps) => {
   );
 };
 
-export default Input;
+export default memo(Input);

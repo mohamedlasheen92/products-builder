@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { IProduct } from "../interfaces";
 import { priceSeparator, txtSlicer } from "../utils/functions";
 import CircleColor from "./CircleColor";
@@ -13,7 +14,7 @@ interface IProps {
   openDeleteModal: () => void;
 }
 
-const ProductCard = ({ product, setProductToEdit, openEditModal,idx, setProductToEditIndex, openDeleteModal  }: IProps) => {
+const ProductCard = ({ product, setProductToEdit, openEditModal, idx, setProductToEditIndex, openDeleteModal }: IProps) => {
   // *** STATE ***
   const { title, description, imageURL, price, colors, category } = product;
 
@@ -59,7 +60,7 @@ const ProductCard = ({ product, setProductToEdit, openEditModal,idx, setProductT
         <div className="flex justify-between items-center">
           <span className="text-blue-700 font-semibold text-lg">${priceSeparator(price)}</span>
           <div className="category flex items-center gap-2">
-            <span className="text-xs">{ category.name}</span>
+            <span className="text-xs">{category.name}</span>
             <Image
               imageURL={category.imageURL}
               alt={category.name}
@@ -84,4 +85,4 @@ const ProductCard = ({ product, setProductToEdit, openEditModal,idx, setProductT
   );
 };
 
-export default ProductCard;
+export default memo(ProductCard);

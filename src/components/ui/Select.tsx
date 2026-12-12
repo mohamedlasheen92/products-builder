@@ -1,11 +1,11 @@
-import { Fragment } from "react";
+import { Fragment, memo } from "react";
 import { Listbox, Transition } from "@headlessui/react";
 import { CheckIcon, ChevronUpDownIcon } from "@heroicons/react/20/solid";
 import { categories } from "../../data";
 import { ICategory } from "../../interfaces";
 
 interface IProps {
-  selected: {name: string, imageURL: string};
+  selected: { name: string, imageURL: string };
   setSelected: (category: ICategory) => void;
 }
 
@@ -16,7 +16,7 @@ function classNames(...classes: string[]) {
 
 const Select = ({ selected, setSelected }: IProps) => {
 
-  
+
   return (
     <Listbox value={selected} onChange={setSelected}>
       {({ open }) => (
@@ -102,4 +102,4 @@ const Select = ({ selected, setSelected }: IProps) => {
   );
 }
 
-export default Select
+export default memo(Select)

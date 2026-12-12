@@ -1,5 +1,5 @@
 import { Dialog, Transition } from "@headlessui/react";
-import { Fragment, ReactNode } from "react";
+import { Fragment, memo, ReactNode } from "react";
 
 interface IProps {
   isOpen: boolean;
@@ -14,7 +14,7 @@ const Modal = ({ isOpen, closeModal, title, description, children }: IProps) => 
     <>
       <Transition appear show={isOpen} as={Fragment}>
         <Dialog as="div" className="relative z-10" onClose={closeModal}>
-          <div className="fixed inset-0 bg-black/30 backdrop-blur-sm" aria-hidden="true"/>
+          <div className="fixed inset-0 bg-black/30 backdrop-blur-sm" aria-hidden="true" />
           <Transition.Child
             as={Fragment}
             enter="ease-out duration-300"
@@ -47,7 +47,7 @@ const Modal = ({ isOpen, closeModal, title, description, children }: IProps) => 
                       {title}
                     </Dialog.Title>
                   )}
-                  {description && <p className="text-sm text-gray-500 mt-3">{ description}</p>}
+                  {description && <p className="text-sm text-gray-500 mt-3">{description}</p>}
 
                   <div className="mt-4">{children}</div>
                 </Dialog.Panel>
@@ -59,4 +59,4 @@ const Modal = ({ isOpen, closeModal, title, description, children }: IProps) => 
     </>
   );
 };
-export default Modal;
+export default memo(Modal);

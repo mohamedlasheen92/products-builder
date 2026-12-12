@@ -1,4 +1,4 @@
-import { ChangeEvent, useState } from "react";
+import { ChangeEvent, useCallback, useState } from "react";
 import ProductCard from "./components/ProductCard";
 import Modal from "./components/ui/Modal";
 import { categories, colors, formInputsList, productsList } from "./data";
@@ -45,15 +45,15 @@ const App = () => {
   const [isOpenDeleteModal, setIsOpenDeleteModal] = useState(false)
 
 
-  
-  
+
+
   // ***** Handler *****
   const closeModal = () => setIsOpen(false);
-  const openModal = () => setIsOpen(true);
+  const openModal = useCallback(() => setIsOpen(true), []);
   const closeEditModal = () => setIsOpenEditModal(false);
   const closeDeleteModal = () => setIsOpenDeleteModal(false);
-  const openEditModal = () => setIsOpenEditModal(true);
-  const openDeleteModal = () => setIsOpenDeleteModal(true);
+  const openEditModal = useCallback(() => setIsOpenEditModal(true), []);
+  const openDeleteModal = useCallback(() => setIsOpenDeleteModal(true), []);
 
   const onChangeHandler = (event: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target;
@@ -66,8 +66,8 @@ const App = () => {
       [name]: ""
     })
 
-    
-    
+
+
   };
   const onChangeEditHandler = (event: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target;
@@ -79,7 +79,7 @@ const App = () => {
       ...errors,
       [name]: ""
     })
-    
+
   };
   const onSubmitHandler = () => {
     const { title, description, imageURL, price } = product;
@@ -147,10 +147,10 @@ const App = () => {
     console.log("SEND DATA TO THE SERVER.");
 
     const edtitProducts = [...products]
-    edtitProducts[productToEditIndex] = {...productToEdit,colors: productToEdit.colors.concat(tempColors)}
+    edtitProducts[productToEditIndex] = { ...productToEdit, colors: productToEdit.colors.concat(tempColors) }
     setProducts(edtitProducts)
-    
-    
+
+
 
     setProductToEdit(defaultProduct);
     setTempColors([]);
@@ -189,7 +189,7 @@ const App = () => {
     closeEditModal();
   };
 
-  
+
   // ***** Render *****
   const rederProductsList = products.map((product, idx) => (
     <ProductCard
@@ -228,11 +228,11 @@ const App = () => {
         return
       }
       if (productToEdit.colors.includes(color)) {
-        setProductToEdit({ ...productToEdit , colors: productToEdit.colors.filter(co => co !== color)});
+        setProductToEdit({ ...productToEdit, colors: productToEdit.colors.filter(co => co !== color) });
         return
       }
-        setTempColors((prev) => [...prev, color]);
-    }}  />;
+      setTempColors((prev) => [...prev, color]);
+    }} />;
   })
 
   const renderProductEditWithErrorMsg = (id: string, label: string, name: TInputForm) => {
